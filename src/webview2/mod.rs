@@ -294,7 +294,10 @@ impl InnerWebView {
     let additional_browser_args = pl_attrs.additional_browser_args.unwrap_or_else(|| {
       // remove "mini menu" - See https://github.com/tauri-apps/wry/issues/535
       // and "smart screen" - See https://github.com/tauri-apps/tauri/issues/1345
-      let default_args = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection";
+      // CalculateNativeWinOcclusion: keep hidden/background webviews rendering so
+      // a multiwebview app (e.g. one webview per service) can show a previously
+      // hidden webview without it coming up blank (BigBox Windows fix).
+      let default_args = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,CalculateNativeWinOcclusion";
       let mut arguments = String::from(default_args);
 
       if attributes.autoplay {
